@@ -2,6 +2,7 @@ package caller_test
 
 import (
 	"fmt"
+	"path/filepath"
 	"runtime"
 	"testing"
 
@@ -32,7 +33,7 @@ func TestNew(t *testing.T) {
 			}
 
 			frame := tt.stacktrace[0]
-			got := fmt.Sprintf("%s:%d %s.%s", frame.File(), frame.Line(), frame.PkgPath(), frame.FuncName())
+			got := fmt.Sprintf("%s:%d %s.%s", filepath.Base(frame.File()), frame.Line(), frame.PkgPath(), frame.FuncName())
 			if diff := cmp.Diff(got, tt.want); diff != "" {
 				t.Error("(-got, +want) =", diff)
 			}
